@@ -6,6 +6,9 @@ class Transaction:
         self.amount = amount
         self.category = category
 
+    def __repr__(self):
+        return f"<Transaction(type={self.type}, amount=${self.amount}, category={self.category})>"
+
 
 class Account:
     """Класс для представления банковского счета"""
@@ -14,6 +17,7 @@ class Account:
         self.name = name
         self.account_type = account_type  # "checking", "savings"
         self.balance = balance
+        self.transactions = []
 
     def deposit(self, amount: float) -> None:
         """Положить деньги на счет"""
@@ -37,6 +41,7 @@ class Account:
         return self.balance
 
     def add_transaction(self, transaction: Transaction):
+        self.transactions.append(transaction)
         if transaction.type == "income":
             self.balance += transaction.amount
         elif transaction.type == "expense":
@@ -48,7 +53,7 @@ class Account:
 class User:
     """Класс для представления пользователя в финансовом приложении"""
 
-    def __init__(self, usernanme: str, email: str, password: str):
+    def __init__(self, username: str, email: str, password: str):
         """
         Инициализируем пользователя
 
@@ -57,10 +62,11 @@ class User:
             email: электронная почта
             password: пароль
         """
-        self.username = usernanme
+        self.username = username
         self.email = email
         self.password = password  # TODO: нужно хэшировать
         self.accounts = []
+        self.transactions = []
 
     def add_account(self, account: Account) -> None:
         """Добавить счет к пользователю"""
@@ -79,4 +85,8 @@ class User:
 
     def get_info(self) -> str:
         """Получить информацию о пользователе"""
-        return f"User: {self.username}, Email: {self.email}"
+        total_balance = self.get_total_balance()
+        return f"User: {self.username}, Email: {self.email}, Total Balance: ${total_balance:.2f}"
+
+    def __repr__(self):
+        return f"<User(username={self.username}, accounts={len(self.accounts)})>"
